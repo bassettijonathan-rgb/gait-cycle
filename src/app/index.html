@@ -1,0 +1,114 @@
+<meta charset="utf-8">
+<title>Gait Cycle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A cat's hind legs walk on a treadmill. Watch the spinal cord's rhythm generator drive twenty muscles across eight joints, and see how the senses reshape every step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/*__CSS__*/
+</style>
+
+<div class="app" id="app">
+  <header class="masthead">
+    <div class="brand">
+      <h1>Gait Cycle<span class="ph" aria-hidden="true"><i style="width:22px;background:var(--flex)"></i><i style="width:30px;background:var(--flex-soft)"></i><i style="width:18px;background:var(--ext)"></i><i style="width:40px;background:var(--ext-soft)"></i></span></h1>
+      <p>A cat's hind legs walk on a treadmill. A rhythm generator in the spinal cord drives twenty muscles across eight joints, and what the legs feel reshapes every step.</p>
+    </div>
+    <p class="specimen" aria-hidden="true" id="specimen">hind half of a 4 kg cat · 10 degrees of freedom · 20 muscles</p>
+  </header>
+
+  <div class="bar" id="bar">
+    <div class="belt-ctl">
+      <label for="speed">Belt</label>
+      <input type="range" id="speed" min="0.3" max="0.9" step="0.05" value="0.6" aria-describedby="speed-out">
+      <output id="speed-out" for="speed">0.60 m/s</output>
+    </div>
+    <div class="transport">
+      <button type="button" class="icon-btn" id="play" aria-label="Pause" title="Pause"></button>
+      <button type="button" class="icon-btn" id="restart" aria-label="Start again from standing" title="Start again from standing"></button>
+    </div>
+    <div class="seg" role="group" aria-label="Slow motion" id="rates">
+      <button type="button" class="seg-btn" data-rate="1" aria-pressed="false" title="Real time">1×</button>
+      <button type="button" class="seg-btn" data-rate="0.5" aria-pressed="true" title="Half speed">½×</button>
+      <button type="button" class="seg-btn" data-rate="0.25" aria-pressed="false" title="Quarter speed">¼×</button>
+      <button type="button" class="seg-btn" data-rate="0.1" aria-pressed="false" title="Ten times slower">⅒×</button>
+    </div>
+    <div class="clock" aria-live="off">
+      <span class="clock-t" id="clock-t">0.00 s</span>
+      <span class="clock-sub" id="clock-sub">starting</span>
+    </div>
+  </div>
+
+  <div class="cols">
+    <main class="main-col">
+      <section class="card-box stage-wrap" aria-label="The cat on the treadmill">
+        <div class="error" id="error" role="alert" hidden></div>
+        <canvas id="stage" role="img" aria-label="Side view of the cat's hind half on a treadmill: skeleton, muscles colored by how hard they pull, joint angles and the force under each paw."></canvas>
+        <div class="stage-tags" id="tags"></div>
+        <div class="busy" id="busy">Building the cat…</div>
+        <div class="fallen" id="fallen" hidden><span>The hindquarters sank to the belt.</span><button type="button" class="btn small primary" id="stand-up">Stand it up again</button></div>
+      </section>
+
+      <section class="card-box story" aria-label="What is happening">
+        <div class="phase-chip" id="phase-chip"></div>
+        <p class="narrator" id="narrator" aria-live="polite">The cat stands on the belt. The belt starts to move…</p>
+        <ul class="legend" aria-label="Colors">
+          <li><i class="sw" style="background:var(--flex)"></i>Flexor muscle</li>
+          <li><i class="sw" style="background:var(--ext)"></i>Extensor muscle</li>
+          <li><i class="sw" style="background:var(--swing)"></i>Swing</li>
+          <li><i class="sw" style="background:var(--stance)"></i>Stance</li>
+          <li><i class="sw" style="background:var(--exc)"></i>Force under the paw</li>
+        </ul>
+      </section>
+
+      <section class="card-box" aria-label="Step cycle chart">
+        <div class="box-head">
+          <h2>Step cycle</h2>
+          <div class="chips" role="group" aria-label="Chart" id="chart-mode">
+            <button type="button" class="chip" data-mode="live" aria-pressed="true">Live</button>
+            <button type="button" class="chip" data-mode="avg" aria-pressed="false">Average step</button>
+          </div>
+          <div class="chips" role="group" aria-label="Leg" id="chart-leg">
+            <button type="button" class="chip" data-leg="0" aria-pressed="true">Left leg</button>
+            <button type="button" class="chip" data-leg="1" aria-pressed="false">Right leg</button>
+          </div>
+          <p class="sub" id="chart-sub">Joint angles and muscle activity (EMG) of one hind leg, as in Kandel's Figure 33-4.</p>
+        </div>
+        <canvas id="chart" role="img" aria-label="Phases of the step, hip, knee and ankle angles, and the electrical activity of ten muscles against time"></canvas>
+        <p class="chart-foot" id="chart-foot"></p>
+      </section>
+
+      <section class="card-box" aria-label="Spinal locomotor network">
+        <div class="box-head">
+          <h2>Spinal cord</h2>
+          <p class="sub">The left leg's locomotor network in the lumbar cord. Each circle is a population of neurons that glows as it fires; tap one to see what it does.</p>
+        </div>
+        <canvas id="circuit" role="img" aria-label="Diagram of the spinal network: brainstem drive, the flexor and extensor half-centres of the rhythm generator, pattern formation, motor neuron pools and the sensory fibres feeding back"></canvas>
+        <div class="tip" id="circuit-tip" hidden></div>
+      </section>
+    </main>
+
+    <aside class="side" id="side">
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" data-tab="learn" aria-selected="true">Learn</button>
+        <button type="button" role="tab" data-tab="lab" aria-selected="false">Lab</button>
+        <button type="button" role="tab" data-tab="joints" aria-selected="false">Joints</button>
+        <button type="button" role="tab" data-tab="check" aria-selected="false">Validation</button>
+        <button type="button" role="tab" data-tab="words" aria-selected="false">Glossary</button>
+      </nav>
+      <section class="panel" data-panel="learn" id="panel-learn" role="tabpanel"></section>
+      <section class="panel" data-panel="lab" id="panel-lab" role="tabpanel" hidden></section>
+      <section class="panel" data-panel="joints" id="panel-joints" role="tabpanel" hidden></section>
+      <section class="panel" data-panel="check" id="panel-check" role="tabpanel" hidden></section>
+      <section class="panel" data-panel="words" id="panel-words" role="tabpanel" hidden></section>
+    </aside>
+  </div>
+  <footer class="foot">
+    <p>Rigid-body physics at 0.1 ms steps, Hill-type muscles built from motor units, and a spinal network of neuron populations with persistent sodium currents, all computed in your browser. Same seed, same run.</p>
+  </footer>
+</div>
+
+<script>
+/*__JS__*/
+</script>

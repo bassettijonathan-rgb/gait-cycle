@@ -1,0 +1,396 @@
+{
+  "passed": 23,
+  "total": 26,
+  "checks": [
+    {
+      "group": "speed",
+      "groupTitle": "Step timing and speed",
+      "id": "cycle-slow",
+      "name": "Step cycle at 0.4 m/s",
+      "target": [
+        0.65,
+        0.9
+      ],
+      "unit": "s",
+      "source": "Cats on a treadmill at 0.4 m/s: 0.71–0.83 s per cycle (Prilutsky, Herzog & Allinger 1996).",
+      "digits": 2,
+      "value": 0.7795,
+      "pass": true
+    },
+    {
+      "group": "speed",
+      "groupTitle": "Step timing and speed",
+      "id": "cycle-fast",
+      "name": "Step cycle at 0.8 m/s",
+      "target": [
+        0.5,
+        0.65
+      ],
+      "unit": "s",
+      "source": "Same cats at 0.8 m/s: 0.57–0.62 s per cycle (Prilutsky, Herzog & Allinger 1996).",
+      "digits": 2,
+      "value": 0.638706,
+      "pass": true
+    },
+    {
+      "group": "speed",
+      "groupTitle": "Step timing and speed",
+      "id": "stance-shortens",
+      "name": "Faster belt: stance gets shorter",
+      "target": [
+        18,
+        45
+      ],
+      "unit": "% shorter, 0.4 → 0.8 m/s",
+      "source": "Hind legs walking with the front paws on a platform: stance 40 % shorter from 0.4 to 1.0 m/s, so about 27 % by 0.8 m/s (Harnie et al. 2022; Halbertsma 1983).",
+      "digits": 0,
+      "value": 26.1917,
+      "pass": true
+    },
+    {
+      "group": "speed",
+      "groupTitle": "Step timing and speed",
+      "id": "swing-steady",
+      "name": "Faster belt: swing stays about the same",
+      "target": [
+        -15,
+        15
+      ],
+      "unit": "% change, 0.4 → 0.8 m/s",
+      "source": "Swing duration has no significant speed effect (Harnie et al. 2022; Goslow et al. 1973; Halbertsma 1983).",
+      "digits": 0,
+      "value": -0.987141,
+      "pass": true
+    },
+    {
+      "group": "speed",
+      "groupTitle": "Step timing and speed",
+      "id": "duty",
+      "name": "Share of the cycle spent in stance at 0.6 m/s",
+      "target": [
+        0.55,
+        0.72
+      ],
+      "unit": "",
+      "source": "Walking cats: stance about 60–70 % of the cycle (Goslow et al. 1973; Halbertsma 1983).",
+      "digits": 2,
+      "value": 0.57699,
+      "pass": true
+    },
+    {
+      "group": "speed",
+      "groupTitle": "Step timing and speed",
+      "id": "alternation",
+      "name": "Left and right legs alternate",
+      "target": [
+        0.45,
+        0.55
+      ],
+      "unit": "of a cycle apart",
+      "source": "In a walk the two hind legs lift half a cycle apart (English 1979; Kandel, Principles of Neural Science, ch. 33).",
+      "digits": 2,
+      "value": 0.493449,
+      "pass": true
+    },
+    {
+      "group": "speed",
+      "groupTitle": "Step timing and speed",
+      "id": "grf",
+      "name": "Peak downward force under a hind paw",
+      "target": [
+        30,
+        52
+      ],
+      "unit": "% of body weight",
+      "source": "Cats walking at 0.7 m/s: 41 ± 7 % of body weight per hind paw (Schnabl-Feichter et al. 2018); about 40 % (Corbee et al. 2014).",
+      "digits": 0,
+      "value": 56.2642,
+      "pass": false
+    },
+    {
+      "group": "speed",
+      "groupTitle": "Step timing and speed",
+      "id": "knee-swing",
+      "name": "Knee bends most in early swing (F)",
+      "target": [
+        55,
+        85
+      ],
+      "unit": "° (smallest knee angle)",
+      "source": "Knee angle falls to about 60–70° in swing (Engberg & Lundberg 1969, Kandel Fig. 33-4; Goslow et al. 1973).",
+      "digits": 0,
+      "value": 68.643,
+      "pass": true
+    },
+    {
+      "group": "speed",
+      "groupTitle": "Step timing and speed",
+      "id": "yield",
+      "name": "Knee gives way a little as the paw takes weight (E2)",
+      "target": [
+        4,
+        20
+      ],
+      "unit": "° of knee flexion",
+      "source": "Knee and ankle flex by roughly 5–15° just after contact while their extensors fire (Engberg & Lundberg 1969; Goslow et al. 1973).",
+      "digits": 1,
+      "value": 4.64592,
+      "pass": true
+    },
+    {
+      "group": "speed",
+      "groupTitle": "Step timing and speed",
+      "id": "hip-range",
+      "name": "Hip swings through",
+      "target": [
+        22,
+        50
+      ],
+      "unit": "° per step",
+      "source": "Hip (thigh) excursion in walking: about 30–45° (Goslow et al. 1973; Harnie et al. 2022).",
+      "digits": 0,
+      "value": 45.1383,
+      "pass": true
+    },
+    {
+      "group": "emg",
+      "groupTitle": "Which muscles fire when",
+      "id": "extensor-early",
+      "name": "Ankle extensors switch on before the paw lands (E1)",
+      "target": [
+        15,
+        120
+      ],
+      "unit": "ms before contact",
+      "source": "Extensor EMG starts in late swing, tens of milliseconds before contact (Engberg & Lundberg 1969; Kandel Fig. 33-4).",
+      "digits": 0,
+      "value": 91.5556,
+      "pass": true
+    },
+    {
+      "group": "emg",
+      "groupTitle": "Which muscles fire when",
+      "id": "knee-ext-early",
+      "name": "Knee extensors (vasti) switch on before the paw lands",
+      "target": [
+        5,
+        120
+      ],
+      "unit": "ms before contact",
+      "source": "Vastus EMG begins at the end of E1 (Engberg & Lundberg 1969; Kandel Fig. 33-4).",
+      "digits": 0,
+      "value": 95.0556,
+      "pass": true
+    },
+    {
+      "group": "emg",
+      "groupTitle": "Which muscles fire when",
+      "id": "ip-swing",
+      "name": "Hip flexor (iliopsoas) fires in swing",
+      "target": [
+        0.7,
+        1
+      ],
+      "unit": "of its activity",
+      "source": "Iliopsoas is a swing-phase muscle (Engberg & Lundberg 1969; Kandel Fig. 33-4).",
+      "digits": 2,
+      "value": 0.552964,
+      "pass": false
+    },
+    {
+      "group": "emg",
+      "groupTitle": "Which muscles fire when",
+      "id": "antagonists",
+      "name": "Hip flexor and knee extensor take turns",
+      "target": [
+        -1,
+        -0.3
+      ],
+      "unit": "correlation",
+      "source": "Flexors burst in swing, extensors in stance (Sherrington; Engberg & Lundberg 1969).",
+      "digits": 2,
+      "value": -0.92153,
+      "pass": true
+    },
+    {
+      "group": "cpg",
+      "groupTitle": "The rhythm comes from the cord",
+      "id": "fictive",
+      "name": "Paralysed with curare, the motor nerves still burst in rhythm",
+      "target": [
+        0.4,
+        1.5
+      ],
+      "unit": "s per cycle",
+      "source": "Fictive locomotion: with no movement at all, flexor and extensor nerves keep alternating (Grillner & Zangger 1979; Brown 1911).",
+      "digits": 2,
+      "value": 0.561937,
+      "pass": true
+    },
+    {
+      "group": "cpg",
+      "groupTitle": "The rhythm comes from the cord",
+      "id": "fictive-alternate",
+      "name": "In fictive locomotion flexor and extensor nerves alternate",
+      "target": [
+        -1,
+        -0.3
+      ],
+      "unit": "correlation",
+      "source": "Grillner & Zangger 1979; McCrea & Rybak 2008.",
+      "digits": 2,
+      "value": -0.991885,
+      "pass": true
+    },
+    {
+      "group": "cpg",
+      "groupTitle": "The rhythm comes from the cord",
+      "id": "spinal-stop",
+      "name": "Cutting the cord stops the stepping",
+      "target": [
+        0,
+        1
+      ],
+      "unit": "steps in 2.5 s",
+      "source": "Right after a spinal cut, with no drive from the brainstem, the hind legs stop stepping (Kandel ch. 33; Rossignol 1996).",
+      "digits": 0,
+      "value": 0,
+      "pass": true
+    },
+    {
+      "group": "cpg",
+      "groupTitle": "The rhythm comes from the cord",
+      "id": "spinal-drug",
+      "name": "A drug that excites the cord brings the stepping back",
+      "target": [
+        4,
+        40
+      ],
+      "unit": "steps in 3.5 s",
+      "source": "Spinal cats step on a treadmill after L-DOPA or clonidine, part of their weight supported (Grillner & Zangger 1979; Forssberg & Grillner 1973; Barbeau & Rossignol 1987). Here a fifth of the hind weight is carried from the cut on.",
+      "digits": 0,
+      "value": 11,
+      "pass": true
+    },
+    {
+      "group": "senses",
+      "groupTitle": "Senses shape the step",
+      "id": "hip-hold",
+      "name": "A hip that cannot extend does not swing",
+      "target": [
+        2,
+        100
+      ],
+      "unit": "× normal stance",
+      "source": "Swing starts only once the hip is extended; holding it back keeps the leg in stance (Grillner & Rossignol 1978; Andersson & Grillner 1983).",
+      "digits": 1,
+      "value": 6.5859,
+      "pass": true
+    },
+    {
+      "group": "senses",
+      "groupTitle": "Senses shape the step",
+      "id": "hip-release",
+      "name": "Let go, the held leg soon swings",
+      "target": [
+        0,
+        0.6
+      ],
+      "unit": "s after release",
+      "source": "Grillner & Rossignol 1978.",
+      "digits": 2,
+      "value": 0.2125,
+      "pass": true
+    },
+    {
+      "group": "senses",
+      "groupTitle": "Senses shape the step",
+      "id": "ib-stance",
+      "name": "Exciting ankle extensor tendon organs prolongs stance",
+      "target": [
+        15,
+        150
+      ],
+      "unit": "% longer stance",
+      "source": "Group I stimulation of the gastrocnemius nerve in stance lengthens the extensor burst and delays swing (Whelan, Hiebert & Pearson 1995; Duysens & Pearson 1980).",
+      "digits": 0,
+      "value": 22.7248,
+      "pass": true
+    },
+    {
+      "group": "senses",
+      "groupTitle": "Senses shape the step",
+      "id": "stumble-swing",
+      "name": "A tap on the paw in swing lifts the leg higher",
+      "target": [
+        4,
+        40
+      ],
+      "unit": "° more knee flexion",
+      "source": "Stumbling corrective reaction: in swing, a touch on the top of the paw flexes knee and hip over the obstacle (Forssberg 1979).",
+      "digits": 1,
+      "value": 0.645504,
+      "pass": false
+    },
+    {
+      "group": "senses",
+      "groupTitle": "Senses shape the step",
+      "id": "stumble-stance",
+      "name": "The same tap in stance excites the extensors instead",
+      "target": [
+        5,
+        300
+      ],
+      "unit": "% more extensor EMG",
+      "source": "Reflex reversal: in stance the same stimulus excites extensors (Forssberg, Grillner & Rossignol 1975; Forssberg 1979).",
+      "digits": 0,
+      "value": 10.0842,
+      "pass": true
+    },
+    {
+      "group": "senses",
+      "groupTitle": "Senses shape the step",
+      "id": "split-cycle",
+      "name": "On split belts both legs keep one rhythm",
+      "target": [
+        0.95,
+        1.05
+      ],
+      "unit": "ratio of cycle times",
+      "source": "Left and right hind legs keep the same cycle on belts at different speeds (Forssberg et al. 1980; Frigon et al. 2013).",
+      "digits": 3,
+      "value": 1.00016,
+      "pass": true
+    },
+    {
+      "group": "senses",
+      "groupTitle": "Senses shape the step",
+      "id": "split-stance",
+      "name": "The leg on the slow belt spends longer in stance",
+      "target": [
+        0.03,
+        0.5
+      ],
+      "unit": "s longer",
+      "source": "Forssberg et al. 1980; Frigon et al. 2013.",
+      "digits": 2,
+      "value": 0.0337778,
+      "pass": true
+    },
+    {
+      "group": "senses",
+      "groupTitle": "Senses shape the step",
+      "id": "unload",
+      "name": "Carrying half the weight in a harness weakens the ankle extensors",
+      "target": [
+        15,
+        70
+      ],
+      "unit": "% less EMG in early stance",
+      "source": "Load feedback supplies a large part of ankle extensor activity in stance (Hiebert & Pearson 1999; Donelan & Pearson 2004). Measured as gastrocnemius and soleus EMG in the first 150 ms after the paw lands.",
+      "digits": 0,
+      "value": 20.2923,
+      "pass": true
+    }
+  ]
+}
